@@ -1,0 +1,138 @@
+name: Profile Assets
+
+on:
+  schedule:
+    - cron: "0 2 * * *"   # 02:00 UTC (07:30 IST) daily
+  workflow_dispatch:       # Manual trigger from Actions tab
+
+# No `push:` trigger so bot/PAT pushes can never trigger a loop.
+concurrency:
+  group: profile-assets
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  # ── 1. Blue contribution snake (publishes to `output` branch) ─────────────
+  snake:
+    name: Snake (Blue)
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          # First dot color is empty cell (#1E293B stays visible on GitHub dark #0D1117).
+          outputs: |
+            dist/snake.svg?color_snake=#1D4ED8&color_dots=#E2E8F0,#BFDBFE,#60A5FA,#2563EB,#1E3A8A
+            dist/snake-dark.svg?color_snake=#38BDF8&color_dots=#1E293B,#1E3A8A,#2563EB,#38BDF8,#93C5FD
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # ── 2. Isometric 3D contribution calendar ─────────────────────────────────
+  contrib-3d:
+    name: 3D Calendar
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Commit 3D calendar
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash
+          git add profile-3d-contrib
+          git diff --staged --quiet || git commit -m "chore: update 3d contribution calendar"
+          git push
+
+  # ── 3. Repo-hosted stats & language cards (dark + light, fail loudly) ─────
+  cards:
+    name: Stats Cards (Dark & Light)
+    needs: contrib-3d
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Stats card (dark)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&rank_icon=percentile&hide_border=true&bg_color=0B0F19&title_color=38BDF8&text_color=CBD5E1&icon_color=2563EB&ring_color=38BDF8
+          path: assets/stats-dark.svg
+          fail_on_error: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Stats card (light)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&rank_icon=percentile&hide_border=true&bg_color=F8FAFC&title_color=0284C7&text_color=334155&icon_color=2563EB&ring_color=0284C7
+          path: assets/stats-light.svg
+          fail_on_error: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Top languages (dark)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=donut&langs_count=6&size_weight=0.5&count_weight=0.5&hide_border=true&bg_color=0B0F19&title_color=38BDF8&text_color=CBD5E1
+          path: assets/top-langs-dark.svg
+          fail_on_error: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Top languages (light)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=donut&langs_count=6&size_weight=0.5&count_weight=0.5&hide_border=true&bg_color=F8FAFC&title_color=0284C7&text_color=334155
+          path: assets/top-langs-light.svg
+          fail_on_error: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit cards
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash
+          git add assets/stats-dark.svg assets/stats-light.svg assets/top-langs-dark.svg assets/top-langs-light.svg
+          git diff --staged --quiet || git commit -m "chore: update stats cards"
+          git push
+
+  # ── 4. Recent public activity (PRs, issues, comments, releases) ───────────
+  activity:
+    name: Recent Activity
+    needs: cards
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: jamesgeorge007/github-activity-readme@master
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          COMMIT_MSG: "chore: update recent activity"
+          MAX_LINES: 5
