@@ -16,11 +16,11 @@
 
 <br>
 
-<a href="https://samir-shaikh.vercel.app/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-Visit-38BDF8?style=flat-square&labelColor=0B0F19&logo=googlechrome&logoColor=38BDF8"></a>
-<a href="https://www.linkedin.com/in/samir-shaikh-b8372a322/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&labelColor=0A66C2&logo=linkedin&logoColor=white"></a>
-<a href="https://leetcode.com/u/Samir_shaikh_05/"><img alt="LeetCode" src="https://img.shields.io/badge/LeetCode-1747%20Peak-2563EB?style=flat-square&labelColor=0B0F19&logo=leetcode&logoColor=38BDF8"></a>
-<a href="https://drive.google.com/file/d/1qWVbXJI5vL3YGOQ9mMkAEtd3SYr1S-Ys/view"><img alt="Resume" src="https://img.shields.io/badge/Resume-View-1E293B?style=flat-square&labelColor=0B0F19&logo=googledrive&logoColor=38BDF8"></a>
-<a href="mailto:samirshaikh050505@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-samirshaikh050505-1E293B?style=flat-square&labelColor=0B0F19&logo=gmail&logoColor=38BDF8"></a>
+<a href="https://samir-shaikh.vercel.app/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-Visit-38BDF8?style=for-the-badge&logo=vercel&logoColor=white"></a>
+<a href="https://www.linkedin.com/in/samir-shaikh-b8372a322/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
+<a href="https://leetcode.com/u/Samir_shaikh_05/"><img alt="LeetCode" src="https://img.shields.io/badge/LeetCode-Profile-FFA116?style=for-the-badge&logo=leetcode&logoColor=black"></a>
+<a href="https://drive.google.com/file/d/1qWVbXJI5vL3YGOQ9mMkAEtd3SYr1S-Ys/view"><img alt="Resume" src="https://img.shields.io/badge/Resume-View-4285F4?style=for-the-badge&logo=googledrive&logoColor=white"></a>
+<a href="mailto:samirshaikh050505@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white"></a>
 
 </div>
 
@@ -34,29 +34,11 @@ I build **production-oriented software** across full-stack web apps, real-time s
 - **Foundation:** Class XII (CBSE), KN Memo Academy *(2023 · 80%)*.
 - **Problem solving:** `750+` DSA problems solved · `365+` day LeetCode streak · contest rating `1704` (peak: `1747` across `35` contests).
 
-## Featured Projects
+## Engineering Focus
 
-| Project | Focus | Stack | Highlights |
-| :--- | :--- | :--- | :--- |
-| **[DeluluDraw](https://github.com/SamirShaikh05)** | Real-time multiplayer drawing and guessing game | `MERN` `Socket.IO` `Redis` `Docker` `Nginx` | Server-authoritative state, matchmaking, scoring, reconnection handling, and Redis-backed rooms behind Nginx for horizontal scaling |
-| **[SchoolLink](https://github.com/SamirShaikh05)** | Multi-school SaaS and parent connect platform | `Next.js` `TypeScript` `PostgreSQL` `Prisma` `Redis` `Turborepo` `Cashfree` | Modular monorepo, normalized schemas, school-scoped RBAC, JWT auth, Redis caching, and Cashfree payments |
-| **[Cricket Vision](https://github.com/SamirShaikh05)** | AI object detection and annotation automation | `Python` `PyTorch` `YOLOv26l` `LabelImg` `React` | Detects bats, balls, and stumps at **`95.39% mAP@50`**; annotation workflow time reduced by **`80%`** |
-| **[NoteSphere](https://github.com/SamirShaikh05)** | Real-time peer-to-peer communication | `React` `Node.js` `WebRTC` `Socket.IO` `Redis` | WebRTC media, Socket.IO signaling, ICE candidate exchange, STUN/TURN setup, and peer lifecycle management |
+I work across the product and infrastructure layers: shaping APIs and data models, building responsive interfaces, and handling the operational details behind real-time and multi-tenant systems. My experience includes authentication and role-based access, payment flows, caching, concurrency, and resilient client/server reconnection.
 
-See more projects on [my GitHub profile](https://github.com/SamirShaikh05).
-
-### DeluluDraw scaling path
-
-```mermaid
-flowchart TD
-    C[Browser clients] -->|WebSocket and HTTP| N[Nginx reverse proxy]
-    N --> A1[Node.js app instance 1]
-    N --> A2[Node.js app instance 2]
-    A1 <--> R[(Redis shared room state)]
-    A2 <--> R
-```
-
-## Technical Skills
+## Technology
 
 - **Frontend:** React, Next.js, TypeScript, Tailwind CSS
 - **Backend:** Node.js, Express, REST APIs, Socket.IO, WebRTC
